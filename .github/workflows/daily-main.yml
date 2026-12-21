@@ -44,7 +44,7 @@ jobs:
 
       - name: Download and compiler cache
         if: ${{ !inputs.preflight_only }}
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             openwrt/dl

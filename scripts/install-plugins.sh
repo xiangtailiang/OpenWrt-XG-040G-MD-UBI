@@ -34,9 +34,12 @@ install_package "$work/luci-theme-argon" luci-theme-argon
 install_package "$work/luci-app-argon-config" luci-app-argon-config
 install_package "$work/openwrt-passwall/luci-app-passwall" luci-app-passwall
 
+# Keep official feeds/packages smartdns (pure C, avoids pulling in libstd-rust via smartdns-ui).
 for source in "$work/openwrt-passwall-packages"/*; do
     [[ -f "$source/Makefile" ]] || continue
-    install_package "$source" "${source##*/}"
+    name=${source##*/}
+    [[ "$name" == "smartdns" ]] && continue
+    install_package "$source" "$name"
 done
 
 # OpenClash uses po2lmo from luci-base during translation compilation.
