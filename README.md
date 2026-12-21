@@ -15,3 +15,9 @@
 - 整机启动、分区和网络接口定义由官方 UBI 目标提供。旧 tcboot 的设备树、NAND 写权限工具、旧环境分区工具及引导迁移脚本留在旧仓库。镜像内没有运行中路由器的账号、节点和私人配置。
 
 官方 feeds 由上游提供，第三方插件从 [plugins.lock](config/plugins.lock) 固定版本。每次发布包含 OpenWrt 和各 feed 的提交、解析后的构建配置、软件包清单与校验文件。工作流会检查必须的插件和设备标识，再发布镜像。如果只想验证最新主线能否解析当前配置，可手动运行工作流并勾选 `preflight_only`。
+
+## 界面预览
+
+![LuCI 系统概览](docs/images/luci-status.jpg)
+
+![LuCI PassWall 与服务菜单](docs/images/luci-passwall.jpg)
